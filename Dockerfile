@@ -1,4 +1,4 @@
-FROM ros:humble
+FROM ros:jazzy
 ENV DEBIAN_FRONTEND noninteractive
 
 # install dependencies via apt
@@ -157,9 +157,8 @@ RUN set -x && \
     ros-${ROS_DISTRO}-cv-bridge \
     ros-${ROS_DISTRO}-rosbag2-storage-mcap \
     python3-pip \
-    python3-colcon-common-extensions && \
-  pip3 install -U \
-    argcomplete && \
+    python3-colcon-common-extensions \
+    python3-argcomplete && \
   : "remove cache" && \
   apt-get autoremove -y -qq && \
   rm -rf /var/lib/apt/lists/*

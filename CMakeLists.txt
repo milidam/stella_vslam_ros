@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.5)
+cmake_minimum_required(VERSION 3.8)
 project(stella_vslam_ros LANGUAGES CXX C)
 
 if(POLICY CMP0042)
@@ -8,7 +8,7 @@ if(POLICY CMP0072)
     set(OpenGL_GL_PREFERENCE LEGACY)
 endif()
 if(POLICY CMP0074)
-    cmake_policy(SET CMP0074 OLD)
+    cmake_policy(SET CMP0074 NEW)
 endif()
 
 list(APPEND CMAKE_MODULE_PATH ${PROJECT_SOURCE_DIR}/cmake)
@@ -250,10 +250,6 @@ target_link_libraries(stella_vslam_ros_system PRIVATE
 if(spdlog_FOUND)
   target_link_libraries(stella_vslam_ros_system PRIVATE
     spdlog::spdlog)
-endif()
-if(NOT WIN32)
-  ament_environment_hooks(
-    "${ament_cmake_package_templates_ENVIRONMENT_HOOK_LIBRARY_PATH}")
 endif()
 install(TARGETS
   stella_vslam_ros_system
